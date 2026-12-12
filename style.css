@@ -1,0 +1,842 @@
+/* ....
+   LIBRARY MANAGEMENT SYSTEM - style.css
+  .... */
+/* 1. Halluu (colors) */
+:root {
+    --primary: #17243b;
+    --secondary: #5b7cfa;
+    --accent: #ef647c;
+    --success: #21a879;
+    --bg: #f5f7fc;
+    --text: #26334a;
+    --muted: #8791a5;
+    --border: #e8ecf4;
+    --shadow: 0 8px 28px rgba(30, 45, 80, .07);
+}
+
+/* 2. Bu'uura (base) */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-y: auto;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h2 {
+    display: block;
+    margin: 0 0 22px;
+    color: #1d2a43;
+    font-size: 1.55rem;
+    letter-spacing: -.4px;
+}
+
+button:hover { opacity: .85; }
+
+/* 3. Sidebar (header) fi navigation */
+header {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 250px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 28px 18px;
+    background: linear-gradient(180deg, #17243b 0%, #202f4d 100%);
+    box-shadow: 8px 0 30px rgba(24, 65, 38, 0.08);
+    z-index: 100;
+}
+
+.logo h1 {
+    font-size: 1.18rem;
+    line-height: 1.5;
+    color: #fff;
+}
+
+nav { order: 2; width: 100%; }
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+nav ul li a {
+    display: flex;
+    align-items: center;
+    padding: 12px 14px;
+    border-radius: 10px;
+    color: #c7d2e8;
+    text-decoration: none;
+    font-size: .95rem;
+    transition: .2s;
+}
+
+nav ul li a:hover,
+nav ul li a:focus {
+    color: #fff;
+    background: rgba(255, 255, 255, .12);
+}
+
+/* Admin maqaa fi Logout gara gadii */
+header > div:nth-child(2) {
+    order: 3;
+    margin-top: auto;
+    display: flex !important;   /* inline style HTML keessaa ittiin injifachuuf */
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 12px !important;
+}
+
+#adminWelcome {
+    display: block;
+    margin: 0;
+    color: #dce5ff;
+    font-size: .9rem;
+}
+
+header .btn-danger {
+    width: 100%;
+    margin: 0 !important;
+    border-radius: 10px;
+}
+
+/* 4. Fuula ijaa (main) */
+main {
+    margin-left: 250px;
+    padding: 38px 42px;
+    min-height: 100vh;
+}
+
+.content-section { display: none; animation: fadeIn .35s ease; }
+.content-section.active { display: block; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* 5. Kaartaa lakkoofsa(stat cards) */
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    padding: 23px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    transition: transform .3s;
+}
+.stat-card:hover { transform: translateY(-5px); }
+.stat-card::after {
+    content: "";
+    position: absolute;
+    right: -22px;
+    top: -25px;
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    background: rgba(91, 124, 250, .08);
+}
+
+.stat-card h3 {
+    margin-bottom: 10px;
+    color: #7d879b;
+    font-size: .88rem;
+    font-weight: 600;
+}
+
+.stat-card p {
+    color: #263b66;
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: -1px;
+}
+
+/* 6. Tablii (tables) */
+.data-table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+.data-table th,
+.data-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+.data-table th {
+    background: #f0f3fa;
+    color: #50617e;
+    font-size: .82rem;
+}
+.data-table td {
+    color: #45536b;
+    font-size: .9rem;
+}
+.data-table tr:hover { background: #f8faff; }
+
+.data-table button {
+    padding: 5px 10px;
+    margin-right: 5px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: .85rem;
+}
+/* 7. Batanii (buttons) */
+.btn-primary,
+.btn-success,
+.btn-danger {
+    padding: 10px 20px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 9px;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity .3s;
+}
+.btn-primary { background: var(--secondary); }
+.btn-success { background: var(--success); }
+.btn-danger,
+.btn-delete  { background: var(--accent); }
+
+/* 8. Foormii liqeeffannaa (transaction form) */
+.transaction-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    align-items: end;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+.transaction-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+.transaction-form select,
+.transaction-form input[type="date"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+}
+
+.action-buttons {
+    grid-column: span 2;
+    display: flex;
+    gap: 10px;
+}
+
+/* 9. Modal (foomii ka'uu) */
+.modal {
+    display: none;                 /* JS: openModal() flex gochiisa */
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 16px 10px;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, .5);
+}
+
+.modal-content {
+    position: relative;
+    width: 400px;
+    max-width: 100%;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    padding: 30px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .3);
+    animation: slideDown .3s;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-40px); opacity: 0; }
+    to   { transform: none; opacity: 1; }
+}
+
+.modal-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+    padding-bottom: 12px;
+}
+
+.modal-content input {
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover { color: var(--accent); }
+
+/* Foormii kitaabaa (2 kolaa) */
+#bookModal .modal-content {
+    width: 820px;
+    max-width: min(96vw, 820px);
+    color: green;
+}
+
+#bookForm.book-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+    align-items: end;
+}
+
+#bookForm.book-form-grid input,
+#bookForm.book-form-grid select,
+#bookForm.book-form-grid textarea {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+#bookForm .book-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+#bookForm .book-field label {
+    color: #344054;
+    font-size: .9rem;
+    font-weight: 500;
+}
+
+#bookForm .full-width,
+#bookForm button[type="submit"] {
+    grid-column: 1 / -1;
+}
+
+#bookForm textarea {
+    min-height: 82px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;
+    resize: vertical;
+}
+
+/* 10. Seensa / Login (auth screens) */
+.auth-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+    background: linear-gradient(135deg, #1d2b3a, #3498db);
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 410px;
+    margin: auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .25);
+}
+
+.auth-card h2 {
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.auth-card p {
+    margin-bottom: 20px;
+    color: #666;
+    text-align: center;
+}
+
+.auth-card input {
+    width: 100%;
+    margin: 8px 0 14px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.auth-card button {
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+}
+
+.auth-link {
+    display: block;
+    margin-top: 15px;
+    color: #287db5;
+    text-align: center;
+    cursor: pointer;
+}
+
+.auth-error {
+    min-height: 22px;
+    color: #c0392b;
+    font-size: .9rem;
+    text-align: center;
+}
+
+.auth-hidden { display: none !important; }
+
+/* Password eye button */
+.password-wrap { position: relative; }
+.password-wrap input { padding-right: 48px; }
+
+.password-wrap button {
+    position: absolute;
+    top: 11px;
+    right: 5px;
+    width: auto;
+    margin: 0;
+    padding: 7px 9px;
+    background: transparent;
+    color: #34495e;
+}
+
+/* 11. Fuula barataa (dashboard) */
+.premium-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 26px;
+}
+
+.premium-welcome p {
+    margin-top: -14px;
+    color: var(--muted);
+}
+
+.premium-panel,
+.feature-panel {
+    background:green;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.premium-panel { padding: 22px; }
+
+.premium-panel h3 {
+    margin-bottom: 17px;
+    color: #253550;
+    font-size: 1rem;
+}
+
+.dashboard-lower {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(250px, 1fr);
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.chart-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+    height: 170px;
+    padding: 12px 4px 0;
+}
+
+.chart-bar-item {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    height: 100%;
+    gap: 8px;
+}
+
+.chart-bar {
+    width: min(42px, 75%);
+    min-height: 8px;
+    border-radius: 8px 8px 3px 3px;
+    background: linear-gradient(180deg, #7d96ff, #5474f5);
+}
+
+.chart-bar-item small {
+    color: var(--muted);
+    font-size: .75rem;
+}
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #64718a;
+    font-size: .88rem;
+}
+
+.activity-item strong {
+    display: block;
+    color: #2c3b56;
+    font-size: .86rem;
+}
+
+.activity-icon {
+    display: grid;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border-radius: 11px;
+    background: #eef2ff;
+    color: var(--secondary);
+}
+
+/* 12. Panelii fi toolbar */
+.feature-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 14px 0;
+}
+
+.feature-toolbar input,
+.feature-toolbar select,
+.profile-grid input {
+    min-width: 220px;
+    max-width: 100%;
+    padding: 11px;
+    border: 1px solid #d6dce5;
+    border-radius: 7px;
+    background: #fff;
+    font: inherit;
+}
+
+.feature-panel {
+    margin: 18px 0;
+    padding: 20px;
+}
+
+.feature-panel h3 {
+    margin-bottom: 12px;
+    color: var(--primary);
+}
+
+.feature-panel hr {
+    margin: 18px 0;
+    border: 0;
+    border-top: 1px solid #e5e7eb;
+}
+
+.feature-panel button { margin-top: 12px; }
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.feature-chip {
+    padding: 12px;
+    border-radius: 8px;
+    background: #f4f7fb;
+    border-left: 4px solid #3498db;
+}
+
+.feature-chip strong {
+    display: block;
+    font-size: 1.25rem;
+}
+
+.notification-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.notification-item {
+    padding: 12px 14px;
+    border-left: 4px solid #e6a23c;
+    border-radius: 8px;
+    background: #fff7e6;
+}
+
+.notification-item.danger  { background: #fff0f0; border-left-color: #e74c3c; }
+.notification-item.success { background: #effaf3; border-left-color: #27ae60; }
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.profile-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.profile-grid input { width: 100%; min-width: 0; }
+
+.feature-message {
+    margin-top: 10px;
+    color: #218838;
+    font-weight: 600;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* 13. Fuula miseensaa (member portal) */
+#memberDashboardScreen {
+    align-items: flex-start;
+    padding: 12px;
+}
+
+#memberDashboardScreen .member-portal {
+    width: 100%;
+    max-width: 1100px;
+    margin: 8px auto;
+    padding: clamp(12px, 3vw, 28px);
+}
+
+.member-portal-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.member-library-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.member-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.member-stat {
+    padding: 16px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.member-stat span {
+    display: block;
+    color: #71809a;
+    font-size: .82rem;
+    font-weight: 600;
+}
+
+.member-stat strong {
+    display: block;
+    margin-top: 5px;
+    color: #263b66;
+    font-size: 1.8rem;
+}
+
+.member-rules {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 13px 15px;
+    background: #eef4ff;
+    border: 1px solid #dce7ff;
+    border-radius: 12px;
+    color: #405579;
+    font-size: .84rem;
+}
+
+.member-rules strong { color: #253b66; }
+
+.member-section { margin-top: 25px; }
+
+.member-section h3 {
+    margin: 0 0 12px;
+    color: #253550;
+    font-size: 1.05rem;
+}
+
+.member-search {
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 12px;
+    border: 1px solid #dce2ed;
+    border-radius: 9px;
+    font-size: .95rem;
+}
+
+.member-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.member-table-wrap .data-table {
+    min-width: 650px;
+    margin-top: 0;
+}
+
+.member-action {
+    padding: 7px 11px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--secondary);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.member-return { background: var(--success); }
+
+.member-disabled {
+    background: #aab3c3 !important;
+    cursor: not-allowed !important;
+}
+
+.member-status-overdue { color: #d64545; font-weight: 700; }
+.member-status-ok      { color: #15956b; font-weight: 700; }
+
+/* 14. Responsive (ekraanii xiqqaa) */
+@media (max-width: 900px) {
+    header { width: 205px; }
+    main { margin-left: 205px; padding: 28px 22px; }
+    .dashboard-lower { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 650px) {
+    header {
+        position: relative;
+        width: 100%;
+        padding: 16px;
+        gap: 15px;
+    }
+
+    header > div:nth-child(2) {
+        flex-direction: row !important;
+        align-items: center !important;
+        margin-top: 0;
+    }
+
+    header .btn-danger { width: auto; }
+
+    nav ul {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    nav ul li a {
+        padding: 9px 10px;
+        font-size: .83rem;
+    }
+
+    main { margin: 0; padding: 24px 15px; }
+
+    .stats-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .stat-card { padding: 16px; }
+    .stat-card p { font-size: 1.6rem; }
+
+    .data-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .transaction-form { grid-template-columns: 1fr; }
+    .action-buttons { grid-column: span 1; }
+
+    .feature-toolbar input,
+    .feature-toolbar select { width: 100%; min-width: 0; }
+
+    .feature-panel { padding: 14px; }
+
+    .modal { padding: 10px 8px; }
+    .modal-content { max-height: calc(100vh - 20px); }
+    #bookModal .modal-content { width: 100%; }
+    #bookForm.book-form-grid { grid-template-columns: 1fr; }
+    #bookForm .full-width,
+    #bookForm button[type="submit"] { grid-column: 1; }
+
+    .auth-card { padding: 22px; }
+
+    .member-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .member-rules { flex-direction: column; gap: 5px; }
+    .member-library-banner { height: 150px !important; }
+    #memberDashboardScreen .profile-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Library Management System</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- Admin Authentication -->
+<section class="auth-screen" id="loginScreen">
+<div class="auth-card">
+<h2><i class="fas fa-user-shield"></i> Admin Login</h2>
+<p>Sign in to manage the library</p>
+<form id="loginForm">
+<label for="loginUsername">Username</label>
+<input autocomplete="username" id="loginUsername" placeholder="Enter username" required type="text"/>
+<label for="loginPassword">Password</label>
+<div class="password-wrap">
+<input autocomplete="current-password" id="loginPassword" placeholder="Enter password" required type="password"/>
+<button aria-label="Show password" onclick="togglePassword('loginPassword', this)" type="button"><i class="fas fa-eye"></i></button>
+</div>
+<div class="auth-error" id="loginError"></div>
+<button class="btn-primary" type="submit">Login</button>
+</form>
+<span class="auth-link" onclick="showForgotPassword()">Forgot Password?</span>
+<span class="auth-link" onclick="showMemberLogin()">Member Login</span>
+</div>
+</section>
+
+<section class="auth-screen auth-hidden" id="forgotScreen">
+<div class="auth-card">
+<h2>Reset Password</h2>
+<p>Verify the demo recovery code to set a new password</p>
+<form id="resetForm">
+<label for="recoveryCode">Recovery Code</label>
+<input id="recoveryCode" placeholder="Enter recovery code" required type="password"/>
+<label for="newPassword">New Password</label>
+<input id="newPassword" minlength="8" placeholder="At least 8 characters" required type="password"/>
+<label for="confirmPassword">Confirm New Password</label>
+<input id="confirmPassword" minlength="8" placeholder="Repeat new password" required type="password"/>
+<div class="auth-error" id="resetError"></div>
+<button class="btn-primary" type="submit">Save New Password</button>
+</form>
+<span class="auth-link" onclick="showLogin()">Back to Login</span>
+</div>
+</section>
+
+<section class="auth-screen auth-hidden" id="memberLoginScreen">
+<div class="auth-card">
+<h2><i class="fas fa-user"></i> Member Login</h2>
+<p>Sign in to your library account</p>
+<form id="memberLoginForm">
+<label for="memberLoginUsername">Username</label>
+<input id="memberLoginUsername" placeholder="Enter username" required type="text"/>
+<label for="memberLoginPassword">Password</label>
+<input id="memberLoginPassword" placeholder="Enter password" required type="password"/>
+<div class="auth-error" id="memberLoginError"></div>
+<button class="btn-primary" type="submit">Member Login</button>
+</form>
+<span class="auth-link" onclick="showMemberForgotPassword()">Forgot Password?</span>
+<span class="auth-link" onclick="showSignUp()">New member? Create an account</span>
+<span class="auth-link" onclick="showLogin()">Back to Admin Login</span>
+</div>
+</section>
+
+<section class="auth-screen auth-hidden" id="memberForgotScreen">
+<div class="auth-card">
+<h2><i class="fas fa-key"></i> Member Forgot Password</h2>
+<p>Verify your account and recovery code to create a new password</p>
+<form id="memberResetForm">
+<label for="memberRecoveryIdentity">Member Email or Username</label>
+<input id="memberRecoveryIdentity" placeholder="Enter your email or username" required type="text"/>
+<label for="memberRecoveryCode">Recovery Code</label>
+<input id="memberRecoveryCode" placeholder="Enter recovery code" required type="password"/>
+<label for="memberNewPassword">New Password</label>
+<input id="memberNewPassword" minlength="8" placeholder="At least 8 characters" required type="password"/>
+<label for="memberConfirmPassword">Confirm New Password</label>
+<input id="memberConfirmPassword" minlength="8" placeholder="Repeat new password" required type="password"/>
+<div class="auth-error" id="memberResetError"></div>
+<button class="btn-primary" type="submit">Update Member Password</button>
+</form>
+<span class="auth-link" onclick="showMemberLogin()">Back to Member Login</span>
+</div>
+</section>
+
+<section class="auth-screen auth-hidden" id="memberSignUpScreen">
+<div class="auth-card">
+<h2><i class="fas fa-user-plus"></i> Member Sign Up</h2>
+<p>Create your own library account</p>
+<form id="memberSignUpForm">
+<label for="signUpName">Full Name</label>
+<input id="signUpName" placeholder="Enter full name" required type="text"/>
+<label for="signUpEmail">Email</label>
+<input id="signUpEmail" placeholder="Enter email" required type="email"/>
+<label for="signUpPhone">Phone Number</label>
+<input id="signUpPhone" placeholder="Enter phone number" required type="tel"/>
+<label for="signUpUsername">Username</label>
+<input id="signUpUsername" minlength="3" placeholder="Choose username" required type="text"/>
+<label for="signUpPassword">Password</label>
+<input id="signUpPassword" minlength="8" placeholder="At least 8 characters" required type="password"/>
+<label for="signUpConfirm">Confirm Password</label>
+<input id="signUpConfirm" minlength="8" placeholder="Repeat password" required type="password"/>
+<div class="auth-error" id="signUpError"></div>
+<button class="btn-primary" type="submit">Create Account</button>
+</form>
+<span class="auth-link" onclick="showMemberLogin()">Already have an account? Login</span>
+</div>
+</section>
+
+<!-- Member Dashboard -->
+<section class="auth-screen auth-hidden" id="memberDashboardScreen" style="align-items:flex-start;overflow:auto;">
+<div class="auth-card member-portal" style="max-width:1100px;margin:25px auto;">
+
+<div class="member-portal-head">
+<div>
+<h2 style="margin:0;"><i class="fas fa-book-reader"></i> Member Dashboard</h2>
+<p id="memberDashboardWelcome" style="text-align:left;margin:8px 0 0;"></p>
+</div>
+<button class="btn-danger" onclick="memberLogout()" style="width:auto;margin:0;">
+<i class="fas fa-sign-out-alt"></i> Logout
+</button>
+</div>
+
+<div class="member-library-banner" style="position:relative;width:100%;height:230px;margin:18px 0 22px;border-radius:14px;overflow:hidden;background:#243447;">
+<img alt="Students reading and studying in the library" src="https://placehold.co/1200x400?text=Library+Image" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,20,30,.78),rgba(10,20,30,.08));display:flex;flex-direction:column;justify-content:center;padding:24px;color:#fff;">
+<h2 style="font-size:clamp(20px,3vw,30px);margin:0 0 8px;color:#fff;">Welcome to Your Library</h2>
+<p style="max-width:520px;margin:0;font-size:15px;color:#fff;">Explore books, borrow what you need, and keep track of your reading activity.</p>
+</div>
+</div>
+
+<div class="member-stat-grid">
+<div class="member-stat"><span><i class="fas fa-users"></i> Total Members</span><strong id="memberTotalMembersCount">0</strong></div>
+<div class="member-stat"><span><i class="fas fa-book"></i> Total Books</span><strong id="memberTotalBooksCount">0</strong></div>
+<div class="member-stat"><span>Books I Borrowed</span><strong id="memberBorrowedCount">0</strong></div>
+<div class="member-stat"><span>Books I Returned</span><strong id="memberReturnedCount">0</strong></div>
+<div class="member-stat"><span>Books I Can Borrow</span><strong id="memberRemainingCount">3</strong></div>
+<div class="member-stat"><span>Overdue Books</span><strong id="memberOverdueCount">0</strong></div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0 22px;">
+<div style="position:relative;min-height:165px;border-radius:13px;overflow:hidden;">
+<img alt="University students in a classroom" src="https://placehold.co/1200x400?text=Library+Image" style="width:100%;height:190px;object-fit:cover;display:block;"/>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:white;font-weight:700;">Our University Community</div>
+</div>
+<div style="position:relative;min-height:165px;border-radius:13px;overflow:hidden;">
+<img alt="Library bookshelves and students choosing books" src="https://placehold.co/1200x400?text=Library+Image" style="width:100%;height:190px;object-fit:cover;display:block;"/>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:white;font-weight:700;">Explore Library Books</div>
+</div>
+</div>
+
+<div class="member-rules">
+<strong><i class="fas fa-info-circle"></i> Borrowing rules</strong>
+<span>Maximum 3 books at a time</span>
+<span>Standard loan period: 14 days</span>
+<span>Return borrowed books on or before the due date</span>
+</div>
+
+<div class="member-section">
+<h3><i class="fas fa-search"></i> Find and Borrow Books</h3>
+<input class="member-search" id="memberBookSearch" oninput="renderMemberBooks()" placeholder="Search by book title, author or ISBN..." type="search"/>
+<div class="member-table-wrap">
+<table class="data-table">
+<thead><tr><th>Book Title</th><th>Author</th><th>ISBN</th><th>Status</th><th>Book File</th><th>Action</th></tr></thead>
+<tbody id="memberAvailableBooks"></tbody>
+</table>
+</div>
+</div>
+
+<div class="member-section">
+<h3><i class="fas fa-book-open"></i> My Currently Borrowed Books</h3>
+<div class="member-table-wrap">
+<table class="data-table">
+<thead><tr><th>Book</th><th>Borrowed Date</th><th>Due Date</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="memberCurrentLoans"></tbody>
+</table>
+</div>
+</div>
+
+<div class="member-section">
+<h3><i class="fas fa-history"></i> My Borrowing and Return History</h3>
+<div class="member-table-wrap">
+<table class="data-table">
+<thead><tr><th>Book</th><th>Date</th><th>Activity</th><th>Due Date</th></tr></thead>
+<tbody id="memberBorrowHistory"></tbody>
+</table>
+</div>
+</div>
+</div>
+
+<div class="member-section" id="memberProfilePanel">
+<h3><i class="fas fa-user-circle"></i> My Profile &amp; Account</h3>
+<div class="profile-grid">
+<label>Full Name<input id="profileName" type="text"/></label>
+<label>Email<input id="profileEmail" type="email"/></label>
+<label>Phone<input id="profilePhone" type="tel"/></label>
+<label>Username<input id="profileUsername" readonly type="text"/></label>
+</div>
+<button class="btn-primary" onclick="updateMemberProfile()">Save Profile</button>
+<hr/>
+<h4>Change Password</h4>
+<div class="profile-grid">
+<label>Current Password<input id="profileCurrentPassword" type="password"/></label>
+<label>New Password<input id="profileNewPassword" minlength="8" type="password"/></label>
+<label>Confirm New Password<input id="profileConfirmPassword" type="password"/></label>
+</div>
+<button class="btn-success" onclick="changeMemberPassword()">Update Password</button>
+<p class="feature-message" id="profileMessage"></p>
+</div>
+
+<div class="member-section">
+<h3><i class="fas fa-bell"></i> My Notifications</h3>
+<div class="notification-list" id="memberNotificationList"></div>
+</div>
+</section>
+
+<!-- Admin Header -->
+<header>
+<div class="logo">
+<h1><i class="fas fa-book-reader"></i> Library Management System</h1>
+</div>
+
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+<span id="adminWelcome">Admin</span>
+<button class="btn-danger" onclick="logout()" style="margin:0;">Logout</button>
+</div>
+
+<nav>
+<ul>
+<li><a href="#" onclick="showSection('dashboard')">Dashboard</a></li>
+<li><a href="#" onclick="showSection('books')">Books</a></li>
+<li><a href="#" onclick="showSection('members')">Members</a></li>
+<li><a href="#" onclick="showSection('transactions')">Transactions</a></li>
+<li><a href="#" onclick="showSection('reports')">Reports</a></li>
+<li><a href="#" onclick="showSection('notifications')">Notifications</a></li>
+<li><a href="#" onclick="showSection('activity')">Activity Log</a></li>
+<li><a href="#" onclick="showSection('backup')">Backup</a></li>
+</ul>
+</nav>
+</header>
+
+<main>
+
+<!-- Dashboard -->
+<section class="content-section active" id="dashboard">
+<div class="premium-welcome">
+<div>
+<h2>Dashboard Overview</h2>
+<p>Welcome back! Here is your library at a glance.</p>
+</div>
+<span style="color:#8791a5;font-size:.88rem;"><i class="far fa-calendar"></i> Library overview</span>
+</div>
+
+<div class="stats-container">
+<div class="stat-card">
+<h3><i class="fas fa-book" style="color:#5b7cfa;margin-right:7px;"></i> Total Books</h3>
+<p id="total-books-count">0</p>
+</div>
+<div class="stat-card">
+<h3><i class="fas fa-users" style="color:#21a879;margin-right:7px;"></i> Total Members</h3>
+<p id="total-members-count">0</p>
+</div>
+<div class="stat-card">
+<h3><i class="fas fa-book-open" style="color:#ef9c45;margin-right:7px;"></i> Books Issued</h3>
+<p id="total-issued-count">0</p>
+</div>
+<div class="stat-card">
+<h3><i class="fas fa-bookmark" style="color:#a17bf5;margin-right:7px;"></i> Available Books</h3>
+<p id="total-available-count">0</p>
+</div>
+</div>
+
+<div class="dashboard-lower">
+<div class="premium-panel">
+<h3><i class="fas fa-chart-column" style="color:#5b7cfa;margin-right:8px;"></i> Library Statistics</h3>
+<div class="chart-bars">
+<div class="chart-bar-item"><div class="chart-bar" id="chart-total" style="height:90%;"></div><small>Total</small></div>
+<div class="chart-bar-item"><div class="chart-bar" id="chart-available" style="height:55%;"></div><small>Available</small></div>
+<div class="chart-bar-item"><div class="chart-bar" id="chart-issued" style="height:30%;"></div><small>Issued</small></div>
+<div class="chart-bar-item"><div class="chart-bar" id="chart-members" style="height:45%;"></div><small>Members</small></div>
+</div>
+<p style="color:#8791a5;font-size:.8rem;margin-top:12px;">Bars update automatically when library records change.</p>
+</div>
+
+<div class="premium-panel">
+<h3><i class="fas fa-bolt" style="color:#ef9c45;margin-right:8px;"></i> Quick Overview</h3>
+<div class="activity-list">
+<div class="activity-item"><span class="activity-icon"><i class="fas fa-book"></i></span><span><strong>Book Inventory</strong>Manage and organize library books</span></div>
+<div class="activity-item"><span class="activity-icon"><i class="fas fa-user-group"></i></span><span><strong>Members</strong>Keep member records up to date</span></div>
+<div class="activity-item"><span class="activity-icon"><i class="fas fa-right-left"></i></span><span><strong>Transactions</strong>Track issued and returned books</span></div>
+</div>
+</div>
+</div>
+
+<div class="feature-panel" style="margin-top:20px">
+<h3><i class="fas fa-bell"></i> Attention Required</h3>
+<div class="feature-grid" id="adminAlertSummary"></div>
+</div>
+</section>
+
+<!-- Books -->
+<section class="content-section" id="books">
+<h2>Book Inventory</h2>
+<div class="feature-toolbar">
+<input id="adminBookSearch" oninput="renderBooks()" placeholder="Search title, author, ISBN or category..." type="search"/>
+<select id="adminBookStatus" onchange="renderBooks()">
+<option value="">All statuses</option>
+<option>Available</option>
+<option>Issued</option>
+<option>Out of Stock</option>
+</select>
+</div>
+<button class="btn-primary" onclick="openModal('bookModal')">+ Add New Book</button>
+<table class="data-table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Title</th>
+<th>Author</th>
+<th>ISBN</th>
+<th>Status</th>
+<th>Book File</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="books-table-body"></tbody>
+</table>
+</section>
+
+<!-- Members -->
+<section class="content-section" id="members">
+<h2>Member Directory</h2>
+<div class="feature-toolbar">
+<input id="adminMemberSearch" oninput="renderMembers()" placeholder="Search member name, email or phone..." type="search"/>
+</div>
+<button class="btn-primary" onclick="openModal('memberModal')">+ Add New Member</button>
+<table class="data-table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Phone</th>
+<th>Joined</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="members-table-body"></tbody>
+</table>
+</section>
+
+<!-- Transactions -->
+<section class="content-section" id="transactions">
+<h2>Issue / Return Books</h2>
+<div class="transaction-form">
+<div>
+<label for="transaction-book">Select Book:</label>
+<select id="transaction-book">
+<option value="">-- Choose Book --</option>
+</select>
+</div>
+<div>
+<label for="transaction-member">Select Member:</label>
+<select id="transaction-member">
+<option value="">-- Choose Member --</option>
+</select>
+</div>
+<div>
+<label for="transaction-date">Date:</label>
+<input id="transaction-date" type="date"/>
+</div>
+<div class="action-buttons">
+<button class="btn-success" onclick="issueBook()">Issue Book</button>
+<button class="btn-danger" onclick="returnBook()">Return Book</button>
+</div>
+</div>
+
+<h3>Recent Transactions</h3>
+<table class="data-table">
+<thead>
+<tr>
+<th>Book</th>
+<th>Member</th>
+<th>Date</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody id="transactions-table-body"></tbody>
+</table>
+</section>
+
+<!-- Reports -->
+<section class="content-section" id="reports">
+<h2>Library Reports &amp; Analytics</h2>
+<div class="stats-container">
+<div class="stat-card"><h3>Overdue Loans</h3><p id="reportOverdue">0</p></div>
+<div class="stat-card"><h3>Borrowing Records</h3><p id="reportBorrowings">0</p></div>
+<div class="stat-card"><h3>Returned Books</h3><p id="reportReturns">0</p></div>
+<div class="stat-card"><h3>Estimated Fines (ETB)</h3><p id="reportFines">0</p></div>
+</div>
+
+<div class="feature-panel">
+<h3>Most Borrowed Books</h3>
+<div class="table-responsive">
+<table class="data-table">
+<thead><tr><th>Book</th><th>Times Borrowed</th></tr></thead>
+<tbody id="mostBorrowedTable"></tbody>
+</table>
+</div>
+<button class="btn-primary" onclick="exportLibraryReport()">Download Report CSV</button>
+</div>
+</section>
+
+<!-- Notifications -->
+<section class="content-section" id="notifications">
+<h2>Notifications &amp; Reminders</h2>
+<div class="feature-panel">
+<p>System reminders for overdue books, due dates and low stock.</p>
+<div class="notification-list" id="notificationList"></div>
+</div>
+</section>
+
+<!-- Activity Log -->
+<section class="content-section" id="activity">
+<h2>Admin Activity Log</h2>
+<div class="feature-panel">
+<p>Recent system activity recorded in this browser.</p>
+<button class="btn-danger" onclick="clearActivityLog()">Clear Activity Log</button>
+<div class="table-responsive">
+<table class="data-table">
+<thead><tr><th>Date &amp; Time</th><th>Activity</th></tr></thead>
+<tbody id="activityLogTable"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- Backup and Restore -->
+<section class="content-section" id="backup">
+<h2>Backup &amp; Restore</h2>
+<div class="feature-panel">
+<h3>Export Data</h3>
+<p>Download a backup of books, members, accounts and transactions.</p>
+<button class="btn-primary" onclick="backupLibraryData()">Download Backup JSON</button>
+<hr/>
+<h3>Restore Data</h3>
+<p>Select a backup JSON file. Restoring replaces the current browser data, so export a backup first.</p>
+<input accept="application/json,.json" id="restoreFile" type="file"/>
+<button class="btn-success" onclick="restoreLibraryData()">Restore Backup</button>
+</div>
+</section>
+
+</main>
+
+<!-- Book Modal -->
+<div class="modal" id="bookModal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('bookModal')">×</span>
+<h2 id="bookModalTitle">Add New Book</h2>
+<form class="book-form-grid" id="bookForm">
+<input id="editBookId" type="hidden" value=""/>
+
+<div class="book-field">
+<label for="bookTitle">Book Name *</label>
+<input id="bookTitle" placeholder="Enter book name" required type="text"/>
+</div>
+
+<div class="book-field">
+<label for="bookAuthor">Author Name (Optional)</label>
+<input id="bookAuthor" placeholder="Enter author name" type="text"/>
+</div>
+
+<div class="book-field">
+<label for="bookISBN">ISBN (Optional)</label>
+<input id="bookISBN" placeholder="Enter ISBN number" type="text"/>
+</div>
+
+<div class="book-field">
+<label for="bookCategory">Category *</label>
+<input id="bookCategory" placeholder="e.g. Information Technology" required type="text"/>
+</div>
+
+<div class="book-field">
+<label for="bookPublisher">Publisher (Optional)</label>
+<input id="bookPublisher" placeholder="Enter publisher" type="text"/>
+</div>
+
+<div class="book-field">
+<label for="bookYear">Publication Year (Optional)</label>
+<input id="bookYear" max="9999" min="1000" placeholder="e.g. 2025" type="number"/>
+</div>
+
+<div class="book-field">
+<label for="bookQuantity">Quantity *</label>
+<input id="bookQuantity" min="1" required type="number" value="1"/>
+</div>
+
+<div class="book-field">
+<label for="bookShelf">Shelf Number (Optional)</label>
+<input id="bookShelf" placeholder="e.g. A-12" type="text"/>
+</div>
+
+<div class="book-field">
+<label for="bookLanguage">Language (Optional)</label>
+<input id="bookLanguage" placeholder="e.g. English, Afaan Oromoo" type="text"/>
+</div>
+
+<div class="book-field full-width">
+<label for="bookFile">Upload Book File (PDF / DOC / DOCX) — Optional</label>
+<input accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" id="bookFile" type="file"/>
+<small style="color:#71809a;">Maximum file size: 1 MB. Members can download the uploaded file.</small>
+</div>
+
+<div class="book-field full-width">
+<label for="bookDescription">Description (Optional)</label>
+<textarea id="bookDescription" placeholder="Enter book description"></textarea>
+</div>
+
+<button class="btn-primary" id="saveBookButton" type="submit">Save Book</button>
+</form>
+</div>
+</div>
+<div class="modal" id="memberModal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('memberModal')">×</span>
+<h2>Add New Member</h2>
+<form id="memberForm">
+<input id="memberName" placeholder="Full Name" required type="text"/>
+<input id="memberEmail" placeholder="Email Address" required type="email"/>
+<input id="memberPhone" placeholder="Phone Number" required type="tel"/>
+<button class="btn-primary" type="submit">Save Member</button>
+</form>
+</div>
+</div>
+<script src="script.js" defer></script>
+</body>
+</html>
